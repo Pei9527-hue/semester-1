@@ -49,7 +49,7 @@ JOIN trips AS t
 ON m.member_id = t.member_id
 JOIN bikes AS b
 ON t.bike_id = b.bike_id
-WHERE b.bike_type = 'Electric'
+WHERE b.bike_type = 'standard electric'
 GROUP BY m.member_id, m.last_name
 HAVING SUM(t.cost) > 50
 ORDER BY SUM(t.cost) DESC;
