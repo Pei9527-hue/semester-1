@@ -41,6 +41,7 @@ GROUP BY s.station_id, s.name
 HAVING COUNT(t.trip_id) > 5
 ORDER BY number_of_trips DESC, s.name ASC;
 -- W5
+-- W5
 SELECT
 m.last_name,
 ROUND(SUM(t.cost), 2) AS total_spent
@@ -49,7 +50,7 @@ JOIN trips AS t
 ON m.member_id = t.member_id
 JOIN bikes AS b
 ON t.bike_id = b.bike_id
-WHERE b.bike_type = 'standard electric'
+WHERE b.bike_type = 'electric'
 GROUP BY m.member_id, m.last_name
 HAVING SUM(t.cost) > 50
 ORDER BY SUM(t.cost) DESC;
